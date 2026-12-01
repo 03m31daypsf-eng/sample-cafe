@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- 이 사이트는 밝은 크림 톤 한 가지 디자인만 씁니다. 아래 선언이 없으면 안드로이드 크롬·삼성 인터넷의
-     강제 다크모드(Auto dark)가 배경과 글자색을 임의로 반전시켜 칙칙하게 보입니다. -->
-<meta name="color-scheme" content="only light">
-<meta name="supported-color-schemes" content="light">
+<!-- 밝은 크림 테마와, 어두운 폰을 위한 전용 다크 테마(딥 에스프레소 톤)를 함께 제공합니다.
+     이 선언이 있어야 안드로이드 크롬·삼성 인터넷이 색을 임의로 반전(강제 다크)시키지 않고
+     styles.css의 @media (prefers-color-scheme: dark) 규칙을 그대로 씁니다. -->
+<meta name="color-scheme" content="light dark">
 <title>카페 모퉁이 · 연남동 골목의 작은 카페</title>
 <meta name="description" content="연남동 골목 안, 천천히 머물다 가는 작은 카페 모퉁이. 직접 볶은 원두로 내리는 라떼와 매일 아침 구운 디저트.">
-<meta name="theme-color" content="#F6F1E7">
+<meta name="theme-color" content="#F6F1E7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16120F" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="카페 모퉁이">
 <meta property="og:description" content="연남동 골목의 작은 카페. 직접 볶은 원두, 매일 구운 디저트.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23251F1A'/%3E%3Cpath d='M9 12h12v6a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z' fill='none' stroke='%23F6F1E7' stroke-width='1.8'/%3E%3Cpath d='M21 14h2.5a2.5 2.5 0 0 1 0 5H21' fill='none' stroke='%23F6F1E7' stroke-width='1.8'/%3E%3C/svg%3E">
@@ -204,8 +205,8 @@
 
         <div class="map-card reveal" aria-hidden="true">
           <svg class="map-canvas" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
-            <rect width="400" height="300" fill="#e7dcc6"/>
-            <g fill="#0f0b07" opacity="0.07">
+            <rect class="map-base" width="400" height="300" fill="#e7dcc6"/>
+            <g class="map-blocks" fill="#0f0b07" opacity="0.07">
               <rect x="18" y="18" width="86" height="58" rx="5"/>
               <rect x="118" y="14" width="120" height="62" rx="5"/>
               <rect x="26" y="98" width="64" height="74" rx="5"/>
@@ -216,12 +217,12 @@
               <rect x="134" y="216" width="74" height="70" rx="5"/>
               <rect x="302" y="222" width="84" height="62" rx="5"/>
             </g>
-            <g stroke="#faf5eb" stroke-linecap="round">
+            <g class="map-roads" stroke="#faf5eb" stroke-linecap="round">
               <path d="M-10 196H410" stroke-width="15"/>
               <path d="M292 -10V310" stroke-width="11"/>
               <path d="M-10 92H410" stroke-width="7" opacity="0.8"/>
             </g>
-            <path d="M40 292C70 250 120 220 158 196S192 170 200 152" fill="none" stroke="#b96a45" stroke-width="2.4" stroke-dasharray="1 7" stroke-linecap="round" opacity="0.8"/>
+            <path class="map-route" d="M40 292C70 250 120 220 158 196S192 170 200 152" fill="none" stroke="#b96a45" stroke-width="2.4" stroke-dasharray="1 7" stroke-linecap="round" opacity="0.8"/>
           </svg>
           <div class="map-pin">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">

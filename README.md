@@ -14,6 +14,7 @@
 | `preview-mobile.png` | 390px 폭 전체 페이지 스크린샷 (로컬 작업용, 저장소에는 미포함) |
 | `preview-desktop.png` | 1280px 폭 전체 페이지 스크린샷 (로컬 작업용, 저장소에는 미포함) |
 | `preview-mobile-hero.png` / `preview-desktop-hero.png` | 첫 화면만 (SNS·DM 첨부용, 저장소에는 미포함) |
+| `preview-dark-mode-hero.png` / `preview-dark-mode-full.png` | 390px 폰 다크 모드(첫 화면 / 전체), 저장소에는 미포함 |
 | `make-previews.py` | 스크린샷을 다시 만드는 스크립트 (헤드리스 크로미움 / Playwright, 저장소에는 미포함) |
 
 ## 보는 방법
@@ -47,4 +48,5 @@ python3 -m http.server 8000
 
 - 모든 이미지는 AI로 생성한 이미지라 저작권 걱정 없이 샘플로 쓸 수 있습니다.
 - 외부 스크립트·추적 코드는 넣지 않았습니다. 폰트·이미지·CSS 모두 로컬 파일이라 인터넷이 없어도 페이지가 그대로 보입니다.
-- 다크모드 대응: 이 사이트는 밝은 테마 하나만 씁니다. `index.html`의 `<meta name="color-scheme" content="only light">`와 `styles.css`의 `html { color-scheme: only light; }`가 안드로이드 크롬·삼성 인터넷의 강제 다크모드(Auto dark) 색 반전을 막습니다. **이 두 줄을 지우면 다시 칙칙하게 반전되니** 그대로 두세요.
+- 다크모드 대응: 라이트(크림) 테마와 다크(딥 에스프레소) 테마를 함께 제공합니다. `index.html`의 `<meta name="color-scheme" content="light dark">`와 `styles.css`의 `html { color-scheme: light dark; }`가 안드로이드 크롬·삼성 인터넷의 강제 다크(Auto dark) 색 반전을 막고, 실제 색은 `styles.css` 마지막의 `@media (prefers-color-scheme: dark)` 블록이 담당합니다. 폰의 다크 모드 설정을 따라 자동으로 바뀝니다.
+- 다크 모드 주의: 다크 테마는 색 변수(`:root`)를 덮어쓰는 방식이라, 나중에 색을 바꿀 때는 라이트 값과 다크 값(`@media` 블록 안의 `:root`)을 함께 고쳐 주세요. 사진·약도 SVG처럼 색이 직접 박힌 곳(`.map-base`, `.map-blocks`, `.map-roads`, `.map-route`)은 다크용 색이 따로 지정되어 있습니다.

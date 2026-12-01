@@ -27,9 +27,10 @@
 * { box-sizing: border-box; }
 
 html {
-  /* 다크모드 폰의 강제 색 반전(Auto dark) 방지 — 이 사이트는 밝은 테마 하나만 씁니다.
-     브라우저가 이 선언을 보면 페이지를 어둡게 뒤집지 않고 원래 색 그대로 보여줍니다. */
-  color-scheme: only light;
+  /* 밝은 폰에서는 크림 테마, 어두운 폰에서는 아래 @media (prefers-color-scheme: dark)의
+     딥 에스프레소 테마를 씁니다. 이 선언이 있어야 삼성 인터넷·안드로이드 크롬이
+     색을 임의로 반전(강제 다크)시키지 않고 우리가 디자인한 다크 테마를 그대로 보여줍니다. */
+  color-scheme: light dark;
   background-color: var(--cream);
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
@@ -594,4 +595,108 @@ h2 {
   .contact-actions .btn:first-child { grid-column: auto; }
 
   .nav { gap: 28px; }
+}
+
+/* ── 다크 모드 ─────────────────────────────
+   폰이 다크 모드일 때(삼성 인터넷·안드로이드 크롬) 크림 톤 대신 딥 에스프레소 톤으로 바뀝니다.
+   라이트 모드 규칙은 위에 그대로 두고, 여기서는 다크 모드에서 필요한 값만 덮어씁니다.
+   색 대비는 본문 14:1 이상, 보조 텍스트 8:1 이상으로 잡았습니다. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --cream: #16120F;        /* 페이지 배경 — 깊은 에스프레소 차콜 */
+    --cream-deep: #1C1713;   /* 구획 띠(공간 섹션) */
+    --paper: #221C17;        /* 카드·서피스 */
+    --surface: #2A221C;      /* 한 단 위 서피스 */
+    --ink: #F5EFE6;          /* 본문·제목 — 따뜻한 크림 화이트 */
+    --ink-soft: #C7BBAE;     /* 보조 텍스트 */
+    --line: rgba(245, 239, 230, 0.13);
+    --sage: #A9BE96;         /* 다크 위에서도 읽히는 밝은 세이지 */
+    --sage-soft: #C0D2B0;
+    --shadow: 0 20px 54px -26px rgba(0, 0, 0, 0.86);
+  }
+
+  /* 상단 바 — 크림 유리 대신 어두운 유리 */
+  .topbar {
+    background: rgba(22, 18, 15, 0.82);
+    border-bottom-color: rgba(245, 239, 230, 0.08);
+  }
+
+  /* 버튼 — 어두운 배경에 떠 보이도록 밝은 면 + 어두운 글자 */
+  .btn-cream {
+    background: #F5EFE6;
+    color: #1A1512;
+    box-shadow: 0 14px 30px -18px rgba(0, 0, 0, 0.9);
+  }
+  .btn-cream:hover { background: #FFFDF7; }
+  .btn-ghost {
+    border-color: rgba(245, 239, 230, 0.42);
+    color: #F7F2E9;
+  }
+  .btn-ghost:hover { background: rgba(245, 239, 230, 0.12); }
+  .btn-sage {
+    background: #A9BE96;
+    color: #171310;
+  }
+  .btn-sage:hover { background: #BFD3AC; }
+
+  /* 히어로 — 사진을 살짝 가라앉히고 아래쪽을 페이지 배경과 자연스럽게 잇기 */
+  .hero { background: #0F0C0A; }
+  .hero-img { filter: brightness(0.82) saturate(0.96); }
+  .hero-veil {
+    background:
+      linear-gradient(180deg, rgba(14, 10, 8, 0.46) 0%, rgba(14, 10, 8, 0.08) 24%, rgba(16, 12, 9, 0.5) 56%, rgba(22, 18, 15, 0.96) 100%),
+      linear-gradient(100deg, rgba(14, 10, 8, 0.7) 0%, rgba(14, 10, 8, 0.3) 32%, rgba(14, 10, 8, 0.04) 60%);
+  }
+
+  /* 메뉴 — 사진 테두리와 뱃지 */
+  .menu-photo { background: var(--surface); }
+  .tag {
+    background: rgba(169, 190, 150, 0.16);
+    color: #BFD2AD;
+  }
+
+  /* 공간 — 흰 원형 아이콘 배경을 어두운 서피스로 */
+  .space {
+    background: var(--cream-deep);
+    border-block-color: rgba(245, 239, 230, 0.06);
+  }
+  .feature-icon {
+    background: rgba(245, 239, 230, 0.07);
+    border-color: rgba(245, 239, 230, 0.1);
+    color: var(--sage);
+  }
+
+  /* 오시는 길 — 휴무 표시는 어두운 배경에서도 읽히는 테라코타 */
+  .hours dd.closed { color: #E39070; }
+
+  /* 약도 카드 — 크림색 지도를 어두운 지도로 반전 (건물·도로·경로 색) */
+  .map-card {
+    background: #211B16;
+    border-color: rgba(245, 239, 230, 0.09);
+  }
+  .map-base { fill: #211B16; }
+  .map-blocks { fill: #F5EFE6; opacity: 0.07; }
+  .map-roads { stroke: #42372D; }
+  .map-route { stroke: #E08A63; }
+  .map-pin {
+    box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.8), 0 0 0 8px rgba(245, 239, 230, 0.08);
+  }
+  .map-label {
+    background: rgba(34, 28, 23, 0.94);
+    border-color: rgba(245, 239, 230, 0.12);
+  }
+
+  /* 문의 — 화면에서 가장 진한 커피색 블록 유지. 글자는 크림 화이트로 */
+  .contact {
+    background: #1D1712;
+    color: #F5EFE6;
+    border-top: 1px solid rgba(245, 239, 230, 0.07);
+  }
+  .contact h2 { color: #F5EFE6; }
+  .contact-desc { color: rgba(245, 239, 230, 0.68); }
+
+  /* 푸터 */
+  .footer { border-top-color: rgba(245, 239, 230, 0.08); }
+  .disclaimer { background: rgba(245, 239, 230, 0.055); }
+  .copy { color: rgba(199, 187, 174, 0.72); }
 }
