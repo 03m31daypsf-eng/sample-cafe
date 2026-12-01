@@ -1,0 +1,6 @@
+.run/
+.DS_Store
+
+# 로컬 작업용 파일 (사이트 배포에는 필요 없음)
+make-previews.py
+preview-*.png
