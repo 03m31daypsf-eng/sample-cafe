@@ -47,3 +47,4 @@ python3 -m http.server 8000
 
 - 모든 이미지는 AI로 생성한 이미지라 저작권 걱정 없이 샘플로 쓸 수 있습니다.
 - 외부 스크립트·추적 코드는 넣지 않았습니다. 폰트·이미지·CSS 모두 로컬 파일이라 인터넷이 없어도 페이지가 그대로 보입니다.
+- 다크모드 대응: 이 사이트는 밝은 테마 하나만 씁니다. `index.html`의 `<meta name="color-scheme" content="only light">`와 `styles.css`의 `html { color-scheme: only light; }`가 안드로이드 크롬·삼성 인터넷의 강제 다크모드(Auto dark) 색 반전을 막습니다. **이 두 줄을 지우면 다시 칙칙하게 반전되니** 그대로 두세요.

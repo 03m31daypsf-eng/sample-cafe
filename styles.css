@@ -27,6 +27,10 @@
 * { box-sizing: border-box; }
 
 html {
+  /* 다크모드 폰의 강제 색 반전(Auto dark) 방지 — 이 사이트는 밝은 테마 하나만 씁니다.
+     브라우저가 이 선언을 보면 페이지를 어둡게 뒤집지 않고 원래 색 그대로 보여줍니다. */
+  color-scheme: only light;
+  background-color: var(--cream);
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
 }
